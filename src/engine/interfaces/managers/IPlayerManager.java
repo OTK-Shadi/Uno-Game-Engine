@@ -9,9 +9,13 @@ public interface IPlayerManager {
     public void createPlayers(int numberOfPlayers);
     public void addPlayer(Player player);
     public void removePlayer(Player player);
-    public PlayerNode nextTurn();
+    public PlayerNode getNextTurn();
+    public void goNextTurn();
     public boolean isPlayerWon(Player player);
     public void reverseGameDirection();
     public List<Player> getPlayers();
-    public Player getCurrentTurn();
+
+    int getListPlayerSize();
+
+    public Player getCurrentTurnPlayer();
 }

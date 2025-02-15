@@ -32,6 +32,10 @@ public class DiscardPile {
         return cards.pop();
     }
 
+    public void pushCard(Card card) {
+        cards.push(card);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

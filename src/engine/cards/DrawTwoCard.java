@@ -1,21 +1,12 @@
 package engine.cards;
 
 import engine.constants.CardColor;
+import engine.interfaces.IActionBehaviour;
 
 public class DrawTwoCard extends Card {
 
-    public DrawTwoCard(CardColor color) {
-        super(color, color.name() + "-" + "Draw-2");
-    }
-
-    @Override
-    public void performAction() {
-
-    }
-
-    @Override
-    public int setScore() {
-        return 0;
+    public DrawTwoCard(CardColor color, IActionBehaviour actionBehaviour) {
+        super(color, color.name() + "-" + "Draw-2", actionBehaviour);
     }
 
     @Override

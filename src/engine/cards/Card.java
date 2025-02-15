@@ -1,15 +1,19 @@
 package engine.cards;
 
+import engine.Game;
 import engine.constants.CardColor;
+import engine.interfaces.IActionBehaviour;
 
 public abstract class Card {
     private CardColor color;
     private String label;
     private int score;
+    private IActionBehaviour actionBehaviour;
 
-    protected Card(CardColor color, String label) {
+    protected Card(CardColor color, String label, IActionBehaviour actionBehaviour) {
         this.color = color;
         this.label = label;
+        this.actionBehaviour = actionBehaviour;
     }
 
     public String getLabel() {
@@ -20,9 +24,29 @@ public abstract class Card {
         return color;
     }
 
-    public abstract void performAction();
+    public void setColor(CardColor color) {
+        this.color = color;
+    }
 
-    public abstract int setScore();
+    public void setLabel(String label) {
+        this.label = label;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+    public IActionBehaviour getActionBehaviour() {
+        return actionBehaviour;
+    }
+
+    public void setActionBehaviour(IActionBehaviour actionBehaviour) {
+        this.actionBehaviour = actionBehaviour;
+    }
+
+    public void performAction(Game game) {
+        actionBehaviour.execute(game);
+    }
 
     public abstract int getScore();
 }

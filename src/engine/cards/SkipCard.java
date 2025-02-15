@@ -1,21 +1,12 @@
 package engine.cards;
 
 import engine.constants.CardColor;
+import engine.interfaces.IActionBehaviour;
 
 public class SkipCard extends Card {
 
-    public SkipCard(CardColor color) {
-        super(color, color.name() + "-" + "Skip");
-    }
-
-    @Override
-    public void performAction() {
-
-    }
-
-    @Override
-    public int setScore() {
-        return 20;
+    public SkipCard(CardColor color, IActionBehaviour actionBehaviour) {
+        super(color, color.name() + "-" + "Skip", actionBehaviour);
     }
 
     @Override

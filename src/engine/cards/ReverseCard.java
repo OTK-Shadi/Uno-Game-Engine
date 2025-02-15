@@ -1,21 +1,12 @@
 package engine.cards;
 
 import engine.constants.CardColor;
+import engine.interfaces.IActionBehaviour;
 
 public class ReverseCard extends Card {
 
-    public ReverseCard(CardColor color) {
-        super(color, color.name() + "-" + "Reverse");
-    }
-
-    @Override
-    public void performAction() {
-
-    }
-
-    @Override
-    public int setScore() {
-        return 20;
+    public ReverseCard(CardColor color, IActionBehaviour actionBehaviour) {
+        super(color, color.name() + "-" + "Reverse", actionBehaviour);
     }
 
     @Override

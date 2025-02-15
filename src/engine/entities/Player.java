@@ -9,6 +9,7 @@ import java.util.Objects;
 public class Player {
     private String name;
     private int score;
+    private int cardsToDraw;
     private List<Card> cards;
 
     public Player(String name) {
@@ -41,12 +42,24 @@ public class Player {
         this.cards = cards;
     }
 
+    public int getCardsToDraw() {
+        return cardsToDraw;
+    }
+
+    public void setCardsToDraw(int cardsToDraw) {
+        this.cardsToDraw = cardsToDraw;
+    }
+
     public boolean isHandsEmpty() {
         return cards.isEmpty();
     }
 
     public boolean isUno() {
         return cards.size() == 1;
+    }
+
+    public void addCards(List<Card> newCards) {
+        cards.addAll(newCards);
     }
 
     @Override

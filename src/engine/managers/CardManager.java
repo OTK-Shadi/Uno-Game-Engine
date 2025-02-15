@@ -1,5 +1,6 @@
 package engine.managers;
 
+import engine.Game;
 import engine.cards.Card;
 import engine.entities.Deck;
 import engine.entities.DiscardPile;
@@ -8,15 +9,16 @@ import engine.interfaces.ICardGenerator;
 import engine.interfaces.managers.ICardManager;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
 public class CardManager implements ICardManager {
     private Deck deck;
     private DiscardPile discardPile;
+    private Game game;
 
-    public CardManager() {
+    public CardManager(Game game) {
+        this.game = game;
         deck = new Deck();
         discardPile = new DiscardPile();
     }
@@ -29,7 +31,7 @@ public class CardManager implements ICardManager {
     }
 
     @Override
-    public List<Card> draw(Player player, int cardsNumber) {
+    public void draw(Player player, int cardsNumber) {
         List<Card> drawnCards = new ArrayList<>();
         if(deck.getSize() < cardsNumber) {
             reloadDeckFromDiscard();
@@ -38,14 +40,14 @@ public class CardManager implements ICardManager {
         for(int i = 0; i < Math.min(cardsNumber, deck.getSize()); ++i) {
             drawnCards.add(deck.popNextCard());
         }
-        return drawnCards;
+        player.addCards(drawnCards);
+        player.setCardsToDraw(0);
     }
 
     @Override
     public void generateDeck(ICardGenerator cardGenerator) {
         deck.setCards(cardGenerator.execute());
         System.out.println(deck.getSize());
-        shuffle();
         for (int i = 0; i < deck.getSize(); i++) {
             System.out.println("Index " + i + ": " + deck.getCards().get(i));
         }
@@ -57,11 +59,26 @@ public class CardManager implements ICardManager {
         while(!discardPile.isEmpty()) {
             deck.insertCard(discardPile.popLastCard());
         }
+        discardCard(card);
     }
 
     @Override
     public Card getTopCard() {
         return discardPile.getCards().peek();
+    }
+
+    @Override
+    public void distributeCards() {
+        int cardsCount = game.getDistributionCount();
+        List<Player> players = game.getPlayerManager().getPlayers();
+        for(Player player : players) {
+            draw(player, cardsCount);
+        }
+    }
+
+    @Override
+    public void discardCard(Card card) {
+        discardPile.pushCard(card);
     }
 
 }

@@ -1,23 +1,14 @@
 package engine.cards;
 
 import engine.constants.CardColor;
+import engine.interfaces.IActionBehaviour;
 
 public class NumberdCard extends Card{
     private final int number;
 
-    public NumberdCard(CardColor color, int number) {
-        super(color, color.name() + "-" + number);
+    public NumberdCard(CardColor color, int number, IActionBehaviour actionBehaviour) {
+        super(color, color.name() + "-" + number, actionBehaviour);
         this.number = number;
-    }
-
-    @Override
-    public void performAction() {
-
-    }
-
-    @Override
-    public int setScore() {
-        return number;
     }
 
     @Override

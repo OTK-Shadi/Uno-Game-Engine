@@ -21,8 +21,7 @@ public class PlayerManager implements IPlayerManager {
 
     @Override
     public void createPlayers(int numberOfPlayers) {
-//        if(game.getRuleManager().minNumberOfPlayer > numberOfPlayers)
-//            throw new IllegalArgumentException("Enter a valid number of players.");
+//        game.getRuleManager().isValidNumber((numberOfplayers)
         for(int i = 1; i <= numberOfPlayers; ++i) {
             addPlayer(new Player("Player " + i));
         }
@@ -37,9 +36,7 @@ public class PlayerManager implements IPlayerManager {
     @Override
     public void removePlayer(Player player) { // validation
         if(player == currentPlayer.player) {
-            PlayerNode temp = nextTurn();
             playerList.remove(currentPlayer);
-            currentPlayer = temp;
             return;
         }
         PlayerNode temp = playerList.find(player);
@@ -48,13 +45,17 @@ public class PlayerManager implements IPlayerManager {
         playerList.remove(temp);
     }
 
-    public void goNext() {
+    @Override
+    public void goNextTurn() {
         currentPlayer = playerList.getNext(currentPlayer);
     }
 
     @Override
-    public PlayerNode nextTurn() {
-        return playerList.getNext(currentPlayer);
+    public PlayerNode getNextTurn() {
+        if(isClockwise) {
+            return playerList.getNext(currentPlayer);
+        }
+        return playerList.getPrev(currentPlayer);
     }
 
     @Override
@@ -80,7 +81,12 @@ public class PlayerManager implements IPlayerManager {
     }
 
     @Override
-    public Player getCurrentTurn() {
+    public int getListPlayerSize() {
+        return playerList.getSize();
+    }
+
+    @Override
+    public Player getCurrentTurnPlayer() {
         return currentPlayer.player;
     }
 }

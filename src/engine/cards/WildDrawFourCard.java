@@ -1,21 +1,12 @@
 package engine.cards;
 
 import engine.constants.CardColor;
+import engine.interfaces.IActionBehaviour;
 
 public class WildDrawFourCard extends Card {
 
-    public WildDrawFourCard(CardColor color) {
-        super(color, "Wild-Draw-Four");
-    }
-
-    @Override
-    public void performAction() {
-
-    }
-
-    @Override
-    public int setScore() {
-        return 0;
+    public WildDrawFourCard(CardColor color, IActionBehaviour actionBehaviour) {
+        super(color, "Wild-Draw-Four", actionBehaviour);
     }
 
     @Override
