@@ -2,6 +2,8 @@ package engine.managers;
 
 import engine.Game;
 import engine.cards.Card;
+import engine.cards.SpecialCard;
+import engine.constants.ConsoleColor;
 import engine.entities.Deck;
 import engine.entities.DiscardPile;
 import engine.entities.Player;
@@ -11,11 +13,12 @@ import engine.interfaces.managers.ICardManager;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Stack;
 
 public class CardManager implements ICardManager {
-    private Deck deck;
-    private DiscardPile discardPile;
-    private Game game;
+    private final Deck deck;
+    private final DiscardPile discardPile;
+    private final Game game;
 
     public CardManager(Game game) {
         this.game = game;
@@ -31,32 +34,40 @@ public class CardManager implements ICardManager {
     }
 
     @Override
-    public void draw(Player player, int cardsNumber) {
+    public void playerDraw(Player player, int cardsNumber) {
         List<Card> drawnCards = new ArrayList<>();
         if(deck.getSize() < cardsNumber) {
             reloadDeckFromDiscard();
             shuffle();
         }
-        for(int i = 0; i < Math.min(cardsNumber, deck.getSize()); ++i) {
+        int deckSize = getDeckSize();
+        for(int i = 0; i < Math.min(cardsNumber, deckSize); ++i) {
             drawnCards.add(deck.popNextCard());
         }
+        System.out.println(ConsoleColor.RED.getCode() + player.getName() + " Draw " +
+                Math.min(cardsNumber, deckSize) + " cards" + ConsoleColor.RESET.getCode());
         player.addCards(drawnCards);
         player.setCardsToDraw(0);
     }
 
     @Override
+    public Card drawOneCard() {
+        return deck.getCards().pop();
+    }
+
+    @Override
     public void generateDeck(ICardGenerator cardGenerator) {
         deck.setCards(cardGenerator.execute());
-        System.out.println(deck.getSize());
-        for (int i = 0; i < deck.getSize(); i++) {
-            System.out.println("Index " + i + ": " + deck.getCards().get(i));
-        }
+        shuffle();
     }
 
     @Override
     public void reloadDeckFromDiscard() {
         Card card = discardPile.popLastCard();
         while(!discardPile.isEmpty()) {
+            if(discardPile.getCards().peek() instanceof SpecialCard) {
+                continue;
+            }
             deck.insertCard(discardPile.popLastCard());
         }
         discardCard(card);
@@ -72,13 +83,28 @@ public class CardManager implements ICardManager {
         int cardsCount = game.getDistributionCount();
         List<Player> players = game.getPlayerManager().getPlayers();
         for(Player player : players) {
-            draw(player, cardsCount);
+            playerDraw(player, cardsCount);
         }
     }
 
     @Override
     public void discardCard(Card card) {
         discardPile.pushCard(card);
+    }
+
+    @Override
+    public int getDeckSize() {
+        return deck.getSize();
+    }
+
+    @Override
+    public Stack<Card> getDiscardPile() {
+        return discardPile.getCards();
+    }
+
+    @Override
+    public Stack<Card> getDeck() {
+        return deck.getCards();
     }
 
 }

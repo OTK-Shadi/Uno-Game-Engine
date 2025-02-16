@@ -18,4 +18,9 @@ public class DrawTwoCard extends Card {
     public String toString() {
         return super.getLabel();
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }

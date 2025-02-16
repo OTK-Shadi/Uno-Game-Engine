@@ -4,6 +4,8 @@ import engine.Game;
 import engine.constants.CardColor;
 import engine.interfaces.IActionBehaviour;
 
+import java.util.Objects;
+
 public abstract class Card {
     private CardColor color;
     private String label;
@@ -49,4 +51,18 @@ public abstract class Card {
     }
 
     public abstract int getScore();
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Card card = (Card) obj;
+        return Objects.equals(this.label, card.label);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(label);
+    }
+
 }

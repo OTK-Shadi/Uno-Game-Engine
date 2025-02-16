@@ -1,49 +1,60 @@
 package engine;
 
-import engine.interfaces.ICardGenerator;
+import engine.interfaces.*;
 import engine.interfaces.managers.ICardManager;
 import engine.interfaces.managers.IPlayerManager;
 import engine.interfaces.managers.IRuleManager;
+import engine.interfaces.managers.IStateManager;
+import engine.utils.Input;
+
+import java.io.IOException;
 
 public abstract class Game {
     private ICardManager cardManager;
     private IPlayerManager playerManager;
     private IRuleManager ruleManager;
+    private IStateManager stateManager;
+    private Input input;
 
     public Game() {
         initiateManagers();
+        input = new Input(this);
     }
 
-    public void play() {
+    public void play() throws IOException {
         prepareGame();
-        while(isGameFinished()) {
-            // printCurrentState
-            // gameManager.handleTurn
+        while(!getStateManager().isGameOver()) {
+            System.out.println("\n\n\n");
+            getStateManager().printPlayerState(getPlayerManager().getCurrentTurnPlayer());
+            getRuleManager().handlePlayerTurn(getPlayerManager().getCurrentTurnPlayer(), getTurnBehaviour());
+            getPlayerManager().goNextTurn();
         }
-        // show the winner
+        getRuleManager().handleGameFinished(getGameFinishBehaviour());
+        System.out.println("\n\n\n");
+        getStateManager().showResults();
     }
 
     public void initiateManagers() {
         cardManager = getCardManager();
         playerManager = getPlayerManager();
         ruleManager = getRuleManager();
+        stateManager = getStateManager();
     }
 
-    public void prepareGame() {
-        // ask for players
-        // create players
-        // generate cards [get card generator]
-        // distribute cards
-        // set finish type
-        // put the first card on the discard pile
-    }
-
-    public boolean isGameFinished() {
-        return getRuleManager().isRoundFinished();
+    public void prepareGame() throws IOException {
+        getCardManager().generateDeck(getCardGenerator());
+        int numberOfPlayers = input.takeNumberOfPlayers();
+        getPlayerManager().createPlayers(numberOfPlayers);
+        getCardManager().distributeCards();
+        getRuleManager().firstDiscardCardBehaviour(getFirstCardBehaviour());
     }
 
     public boolean isValidPlayers(int numberOfPlayers) {
         return numberOfPlayers >= getMinNumberOfPlayer() && numberOfPlayers <= getMaxNumberOfPlayer();
+    }
+
+    public Input getInput() {
+        return input;
     }
 
     public abstract int getMinNumberOfPlayer();
@@ -58,8 +69,16 @@ public abstract class Game {
 
     public abstract ICardGenerator getCardGenerator();
 
+    public abstract IStateManager getStateManager();
+
     public abstract int getDistributionCount();
 
-//    public abstract getGameFinishType();
-    // public abstract getFirstCardBehaviour();
+    public abstract ITurnBehaviour getTurnBehaviour();
+
+    public abstract IFinishBehaviour getGameFinishBehaviour();
+
+    public abstract IFirstCardBehaviour getFirstCardBehaviour();
+
+    public abstract ICardFactory getCardFactory();
+
 }

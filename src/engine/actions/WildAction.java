@@ -1,6 +1,8 @@
 package engine.actions;
 
 import engine.Game;
+import engine.cards.SpecialCard;
+import engine.constants.CardColor;
 import engine.interfaces.IActionBehaviour;
 
 public class WildAction implements IActionBehaviour {
@@ -11,8 +13,10 @@ public class WildAction implements IActionBehaviour {
     public static WildAction getInstance() {
         return INSTANCE;
     }
+
     @Override
     public void execute(Game game) {
-        // when the input is done
+        String color = game.getInput().takeWildColor();
+        game.getCardManager().discardCard(new SpecialCard(CardColor.valueOf(color), NoAction.getInstance()));
     }
 }

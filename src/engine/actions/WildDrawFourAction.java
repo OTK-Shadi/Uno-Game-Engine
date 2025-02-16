@@ -1,6 +1,9 @@
 package engine.actions;
 
 import engine.Game;
+import engine.cards.Card;
+import engine.cards.SpecialCard;
+import engine.constants.CardColor;
 import engine.entities.Player;
 import engine.interfaces.IActionBehaviour;
 
@@ -15,7 +18,8 @@ public class WildDrawFourAction implements IActionBehaviour {
 
     @Override
     public void execute(Game game) {
-        //take input for wild color
+        String color = game.getInput().takeWildColor();
+        game.getCardManager().discardCard(new SpecialCard(CardColor.valueOf(color), NoAction.getInstance()));
         Player nextPlayer = game.getPlayerManager().getNextTurn().player;
         Player currentPlayer = game.getPlayerManager().getCurrentTurnPlayer();
         nextPlayer.setCardsToDraw(currentPlayer.getCardsToDraw() + 4);

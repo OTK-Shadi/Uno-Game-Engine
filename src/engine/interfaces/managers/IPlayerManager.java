@@ -11,11 +11,10 @@ public interface IPlayerManager {
     public void removePlayer(Player player);
     public PlayerNode getNextTurn();
     public void goNextTurn();
-    public boolean isPlayerWon(Player player);
     public void reverseGameDirection();
     public List<Player> getPlayers();
-
     int getListPlayerSize();
-
     public Player getCurrentTurnPlayer();
+    public List<Player> getFinishedPlayers();
+    public boolean isCurrentPlayerHasValidCard();
 }

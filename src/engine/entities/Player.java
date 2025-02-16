@@ -10,6 +10,7 @@ public class Player {
     private String name;
     private int score;
     private int cardsToDraw;
+    private boolean unoAnnouncement;
     private List<Card> cards;
 
     public Player(String name) {
@@ -62,6 +63,30 @@ public class Player {
         cards.addAll(newCards);
     }
 
+    public void removeFromHand(Card playerCard) {
+        cards.remove(playerCard);
+    }
+
+    public boolean haveCard(Card card) {
+        for(Card singleCard : cards) {
+            if(singleCard.getLabel().equalsIgnoreCase(card.getLabel()))
+                return true;
+        }
+        return false;
+    }
+
+    public boolean getUnoAnnouncement() {
+        return unoAnnouncement;
+    }
+
+    public void setUnoAnnouncement(boolean unoAnnouncement) {
+        this.unoAnnouncement = unoAnnouncement;
+    }
+
+    public int getCardsNumber() {
+        return cards.size();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -73,4 +98,5 @@ public class Player {
     public int hashCode() {
         return Objects.hash(name, score, cards);
     }
+
 }
