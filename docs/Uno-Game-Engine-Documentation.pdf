@@ -1,0 +1,159 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2826 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 50 740 Tm (UNO GAME ENGINE DOCUMENTATION) Tj
+1 0 0 1 50 726 Tm () Tj
+1 0 0 1 50 712 Tm () Tj
+1 0 0 1 50 698 Tm (1. Purpose) Tj
+1 0 0 1 50 684 Tm () Tj
+1 0 0 1 50 670 Tm (The Uno Game Engine is a Java-based framework for building and running Uno-style card) Tj
+1 0 0 1 50 656 Tm (games. It separates core mechanics \(deck/card flow, turn sequence, rules, and state) Tj
+1 0 0 1 50 642 Tm (updates\) from variation-specific behavior so that new rulesets can be added with minimal) Tj
+1 0 0 1 50 628 Tm (changes.) Tj
+1 0 0 1 50 614 Tm () Tj
+1 0 0 1 50 600 Tm (2. Repository Layout) Tj
+1 0 0 1 50 586 Tm () Tj
+1 0 0 1 50 572 Tm (? `src/engine/`: Core engine implementation.) Tj
+1 0 0 1 50 558 Tm (? `src/engine/actions/`: Encapsulated behavior triggered by special cards.) Tj
+1 0 0 1 50 544 Tm (? `src/engine/cards/`: Card hierarchy and card definitions.) Tj
+1 0 0 1 50 530 Tm (? `src/engine/managers/`: Managers responsible for game subsystems.) Tj
+1 0 0 1 50 516 Tm (? `src/engine/interfaces/`: Interfaces for extensibility and behavior injection.) Tj
+1 0 0 1 50 502 Tm (? `src/engine/utils/`: Default behavior implementations and utility helpers.) Tj
+1 0 0 1 50 488 Tm (? `src/variations/`: Concrete game modes built from engine components.) Tj
+1 0 0 1 50 474 Tm (? `src/GameDriver.java`: Main entry point.) Tj
+1 0 0 1 50 460 Tm () Tj
+1 0 0 1 50 446 Tm (3. Core Engine Model) Tj
+1 0 0 1 50 432 Tm () Tj
+1 0 0 1 50 418 Tm (3.1 `Game`) Tj
+1 0 0 1 50 404 Tm () Tj
+1 0 0 1 50 390 Tm (`engine.Game` orchestrates the full play loop by coordinating managers and behavior) Tj
+1 0 0 1 50 376 Tm (strategies.) Tj
+1 0 0 1 50 362 Tm () Tj
+1 0 0 1 50 348 Tm (3.2 Managers) Tj
+1 0 0 1 50 334 Tm () Tj
+1 0 0 1 50 320 Tm (? **CardManager**: Handles deck creation, draw operations, and discard pile interaction.) Tj
+1 0 0 1 50 306 Tm (? **PlayerManager**: Controls player order, turn transitions, and direction changes.) Tj
+1 0 0 1 50 292 Tm (? **RuleManager**: Checks whether a move is legal and applies card effects.) Tj
+1 0 0 1 50 278 Tm (? **StateManager**: Tracks visible game state and emits status output.) Tj
+1 0 0 1 50 264 Tm () Tj
+1 0 0 1 50 250 Tm (3.3 Entities) Tj
+1 0 0 1 50 236 Tm () Tj
+1 0 0 1 50 222 Tm (? **Player / PlayerList / PlayerNode**: Linked-list based player ordering.) Tj
+1 0 0 1 50 208 Tm (? **Deck / DiscardPile**: Core card containers used during the game.) Tj
+1 0 0 1 50 194 Tm () Tj
+1 0 0 1 50 180 Tm (3.4 Cards and Actions) Tj
+1 0 0 1 50 166 Tm () Tj
+1 0 0 1 50 152 Tm (Special cards are represented by subclasses in `src/engine/cards/` and map to behavior) Tj
+1 0 0 1 50 138 Tm (objects in `src/engine/actions/`.) Tj
+1 0 0 1 50 124 Tm (Common actions include:) Tj
+1 0 0 1 50 110 Tm (? Skip) Tj
+1 0 0 1 50 96 Tm (? Reverse) Tj
+1 0 0 1 50 82 Tm (? Draw Two) Tj
+1 0 0 1 50 68 Tm (? Wild) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 8 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 2477 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 50 740 Tm (? Wild Draw Four) Tj
+1 0 0 1 50 726 Tm () Tj
+1 0 0 1 50 712 Tm (4. Extensibility Points) Tj
+1 0 0 1 50 698 Tm () Tj
+1 0 0 1 50 684 Tm (The engine uses interfaces so variations can replace default behavior without modifying) Tj
+1 0 0 1 50 670 Tm (core classes.) Tj
+1 0 0 1 50 656 Tm () Tj
+1 0 0 1 50 642 Tm (Important extension interfaces include:) Tj
+1 0 0 1 50 628 Tm (? `ICardGenerator`) Tj
+1 0 0 1 50 614 Tm (? `IFirstCardBehaviour`) Tj
+1 0 0 1 50 600 Tm (? `ITurnBehaviour`) Tj
+1 0 0 1 50 586 Tm (? `IFinishBehaviour`) Tj
+1 0 0 1 50 572 Tm (? `IActionBehaviour`) Tj
+1 0 0 1 50 558 Tm () Tj
+1 0 0 1 50 544 Tm (Manager interfaces under `src/engine/interfaces/managers/` also allow swapping subsystem) Tj
+1 0 0 1 50 530 Tm (implementations.) Tj
+1 0 0 1 50 516 Tm () Tj
+1 0 0 1 50 502 Tm (5. Running the Project) Tj
+1 0 0 1 50 488 Tm () Tj
+1 0 0 1 50 474 Tm (5.1 Prerequisites) Tj
+1 0 0 1 50 460 Tm () Tj
+1 0 0 1 50 446 Tm (? Java 8 or newer) Tj
+1 0 0 1 50 432 Tm () Tj
+1 0 0 1 50 418 Tm (5.2 Compile and Run) Tj
+1 0 0 1 50 404 Tm () Tj
+1 0 0 1 50 390 Tm (javac -d out $\(find src -name "*.java"\)) Tj
+1 0 0 1 50 376 Tm (java -cp out GameDriver) Tj
+1 0 0 1 50 362 Tm () Tj
+1 0 0 1 50 348 Tm (6. Creating a New Variation) Tj
+1 0 0 1 50 334 Tm () Tj
+1 0 0 1 50 320 Tm (1. Create a new class under `src/variations/` that extends `engine.Game`.) Tj
+1 0 0 1 50 306 Tm (2. Provide behavior implementations \(custom generator, turn behavior, and/or finish) Tj
+1 0 0 1 50 292 Tm (behavior\).) Tj
+1 0 0 1 50 278 Tm (3. Wire the variation in `GameDriver` \(or create a dedicated driver class\).) Tj
+1 0 0 1 50 264 Tm (4. Compile and run to validate gameplay.) Tj
+1 0 0 1 50 250 Tm () Tj
+1 0 0 1 50 236 Tm (7. Adding New Card Types) Tj
+1 0 0 1 50 222 Tm () Tj
+1 0 0 1 50 208 Tm (1. Add the card class under `src/engine/cards/`.) Tj
+1 0 0 1 50 194 Tm (2. Add a corresponding action in `src/engine/actions/` if behavior is required.) Tj
+1 0 0 1 50 180 Tm (3. Update card generation logic to include the new card.) Tj
+1 0 0 1 50 166 Tm (4. Ensure rule validation recognizes the card.) Tj
+1 0 0 1 50 152 Tm () Tj
+1 0 0 1 50 138 Tm (8. Generating PDF Documentation) Tj
+1 0 0 1 50 124 Tm () Tj
+1 0 0 1 50 110 Tm (This repository includes `tools/generate_pdf_docs.py`.) Tj
+1 0 0 1 50 96 Tm (Run:) Tj
+1 0 0 1 50 82 Tm (python3 tools/generate_pdf_docs.py) Tj
+1 0 0 1 50 68 Tm (The command generates `docs/Uno-Game-Engine-Documentation.pdf` from this markdown) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 8 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 48 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 50 740 Tm (document.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 8 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+9 0 obj
+<< /Type /Catalog /Pages 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002957 00000 n 
+0000003083 00000 n 
+0000005612 00000 n 
+0000005738 00000 n 
+0000005836 00000 n 
+0000005962 00000 n 
+0000006031 00000 n 
+trailer
+<< /Size 10 /Root 9 0 R >>
+startxref
+6080
+%%EOF

@@ -52,3 +52,12 @@ different behaviors (card generator, turn behavior, first-card behavior, etc.).
 ## Notes
 - Console-based input/output is used by default.
 - Rules can be customized via new implementations of the behavior interfaces.
+
+## Documentation
+- Source: `docs/PROJECT_DOCUMENTATION.md`
+- PDF output: `docs/Uno-Game-Engine-Documentation.pdf`
+- Generate PDF:
+```bash
+python3 tools/generate_pdf_docs.py
+```
+
